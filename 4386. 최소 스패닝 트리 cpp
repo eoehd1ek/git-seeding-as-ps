@@ -1,0 +1,91 @@
+#define	_CRT_SECURE_NO_WARNINGS
+#include <bits/stdc++.h>
+typedef long long ll;
+using namespace std;
+const ll INF = 987'654'321;
+
+
+vector<int> parent;
+vector<int> level;
+
+void init_union(int node_size) {
+	parent = vector<int>(node_size);
+	level = vector<int>(node_size);
+
+	for (int i = 0; i < node_size; i++) {
+		parent[i] = i;
+		level[i] = 1;
+	}
+}
+
+int find(int u) {
+	if (u == parent[u]) {
+		return u;
+	}
+	else {
+		int p = find(parent[u]);
+		return parent[u] = p;
+	}
+}
+
+bool merge(int a, int b) {
+	a = find(a);
+	b = find(b);
+
+	if (a == b) return true;
+
+	if (level[a] < level[b]) swap(a, b);
+
+	parent[b] = a;
+	level[a] += level[b];
+	return false;
+}
+
+inline double distance(double x1, double x2, double y1, double y2) {
+	return sqrt(((x1 - x2) * (x1 - x2)) + (y1 - y2) * (y1 - y2));
+}
+
+int main() {
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+
+	int n;
+	cin >> n;
+	
+	vector<pair<double, double>> arr(n);
+	for (int i = 0; i < n; i++) {
+		cin >> arr[i].first >> arr[i].second;
+	}
+
+	priority_queue<pair<double, pair<int, int>>, vector<pair<double, pair<int, int>>>, greater<pair<double, pair<int, int>>>> q;
+	for (int i = 0; i < n; i++) {
+		for (int j = i + 1; j < n; j++) {
+			q.push({ distance(arr[i].first, arr[j].first, arr[i].second, arr[j].second),{i, j} });
+		}
+	}
+	
+	init_union(n);
+	double result = 0;
+	while (!q.empty()) {
+		int i = q.top().second.first;
+		int j = q.top().second.second;
+		double cost = q.top().first;
+
+		q.pop();
+		if (!merge(i, j)) {
+			result += cost;
+		}
+	}
+
+	cout << fixed;
+	cout.precision(2);
+	cout << result;
+
+	return 0;
+}

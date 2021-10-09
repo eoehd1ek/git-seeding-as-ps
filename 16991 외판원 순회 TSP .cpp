@@ -18,7 +18,7 @@ double tsp(int current, int visited) {
 	}
 
 	double& result = dp[current][visited];
-	if (result != 0) return result;		// 첫 방문
+	if (result != 0) return result;		// 첫 방문이 아닌 경우
 
 	result = INF;
 	for (int next = 0; next < n; next++) {

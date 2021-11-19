@@ -1,0 +1,36 @@
+#define	_CRT_SECURE_NO_WARNINGS
+#include <bits/stdc++.h>
+typedef long long ll;
+using namespace std;
+const ll INF = 987'654'321;
+
+
+const int LIMIT = 10'000;
+
+int main() {
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+
+	vector<ll> result(LIMIT + 1, 1);
+	for (int i = 2; i <= LIMIT; i++) {
+		for (int j = 1; i * j <= LIMIT; j++) {
+			result[i * j]++;
+		}
+	}
+
+	int tc;
+	cin >> tc;
+	while (tc-- > 0) {
+		int n;
+		cin >> n;
+		cout << n << " " << result[n] << "\n";
+	}
+
+	return 0;
+}

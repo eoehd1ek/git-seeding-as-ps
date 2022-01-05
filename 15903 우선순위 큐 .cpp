@@ -1,0 +1,49 @@
+#define	_CRT_SECURE_NO_WARNINGS
+#define _USE_MATH_DEFINES
+#include <bits/stdc++.h>
+typedef long long ll;
+typedef unsigned long long ull;
+using namespace std;
+const ll INF = 987'654'321;
+
+
+int main() {
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+
+	int n, m;
+	cin >> n >> m;
+
+	priority_queue<ll, vector<ll>, greater<ll>> q;
+	for (int i = 0; i < n; i++) {
+		int a;
+		cin >> a;
+		q.push(a);
+	}
+
+	for (int i = 0; i < m; i++) {
+		ll a = q.top();
+		q.pop();
+		ll b = q.top();
+		q.pop();
+
+		q.push(a + b);
+		q.push(a + b);
+	}
+
+	ll result = 0;
+	while (!q.empty()) {
+		result += q.top();
+		q.pop();
+	}
+
+	cout << result;
+
+	return 0;
+}

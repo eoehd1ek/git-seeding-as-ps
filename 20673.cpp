@@ -22,7 +22,7 @@ int main() {
 	if (n <= 50 && m <= 10) {
 		cout << "White";
 	}
-	else if (m >= 30) {
+	else if (m > 30) {
 		cout << "Red";
 	}
 	else {

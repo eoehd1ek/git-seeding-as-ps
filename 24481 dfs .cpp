@@ -1,0 +1,61 @@
+#define	_CRT_SECURE_NO_WARNINGS
+#define _USE_MATH_DEFINES
+#include <bits/stdc++.h>
+typedef long long ll;
+typedef unsigned long long ull;
+using namespace std;
+const ll INF = 987'654'321;
+
+
+const int NOT_VISITED = -1;
+vector<vector<int>>arr;
+vector<int> visited;
+
+void init(int size) {
+	arr = vector<vector<int>>(size + 1);
+	visited = vector<int>(size + 1, NOT_VISITED);
+}
+
+void dfs(int current, int depth) {
+	visited[current] = depth;
+
+	sort(arr[current].begin(), arr[current].end());
+	for (int next : arr[current]) {
+		if (visited[next] == NOT_VISITED) {
+			dfs(next, depth + 1);
+		}
+	}
+}
+
+void print(int size) {
+	for (int i = 1; i <= size; i++) {
+		cout << visited[i] << "\n";
+	}
+}
+
+int main() {
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+
+	int n, m, r;
+	cin >> n >> m >> r;
+
+	init(n);
+	for (int i = 0; i < m; i++) {
+		int a, b;
+		cin >> a >> b;
+		arr[a].push_back(b);
+		arr[b].push_back(a);
+	}
+
+	dfs(r, 0);
+	print(n);
+
+	return 0;
+}

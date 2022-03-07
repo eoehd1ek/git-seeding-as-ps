@@ -1,6 +1,7 @@
 import sys
+from decimal import *
 
-a, b = map(int, sys.stdin.readline().split())
+a, b = map(Decimal, sys.stdin.readline().split())
 
 print(a // b)
 print(a % b)

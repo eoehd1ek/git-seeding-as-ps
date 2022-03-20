@@ -1,0 +1,70 @@
+#define	_CRT_SECURE_NO_WARNINGS
+#define _USE_MATH_DEFINES
+#include <bits/stdc++.h>
+typedef long long ll;
+typedef unsigned long long ull;
+using namespace std;
+const ll INF = 987'654'321;
+
+
+int main() {
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+
+	// n권, m더미
+	int n, m;
+	cin >> n >> m;
+
+	vector<stack<int>> stacks(m);
+	for (int i = 0; i < m; i++) {
+		// 해당 더미에 k권이 있음
+		int k;
+		cin >> k;
+		for (int j = 0; j < k; j++) {
+			int num;
+			cin >> num;
+			stacks[i].push(num);
+		}
+	}
+
+	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> q;
+	for (int i = 0; i < m; i++) {
+		if (!stacks[i].empty())
+			q.push({ stacks[i].top() , i });
+		stacks[i].pop();
+	}
+
+	int index = 1;
+	while (true) {
+		if (q.empty()) break;
+
+		int book_index = q.top().first;
+		int stack_index = q.top().second;
+		q.pop();
+
+		if (index == book_index) {
+			index++;
+			if (!stacks[stack_index].empty()) {
+				q.push({ stacks[stack_index].top(), stack_index });
+				stacks[stack_index].pop();
+			}
+			continue;
+		}
+		break;
+	}
+
+	if (index > n) {
+		cout << "Yes\n";
+	}
+	else {
+		cout << "No\n";
+	}
+
+	return 0;
+}

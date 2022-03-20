@@ -1,0 +1,52 @@
+#define	_CRT_SECURE_NO_WARNINGS
+#define _USE_MATH_DEFINES
+#include <bits/stdc++.h>
+typedef long long ll;
+typedef unsigned long long ull;
+using namespace std;
+const ll INF = 987'654'321;
+
+
+int main() {
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+
+	const int LIMIT = 200001;
+
+	// n권, m더미
+	int n, m;
+	cin >> n >> m;
+
+	bool is_able = true;
+	for (int i = 0; i < m; i++) {
+		int k;
+		cin >> k;
+
+		// 입력이 오름차순이면 Yes
+		int prev_index = LIMIT;
+		for (int j = 0; j < k; j++) {
+			int book_index;
+			cin >> book_index;
+
+			if (prev_index < book_index) {
+				is_able = false;
+			}
+			prev_index = book_index;
+		}
+	}
+
+	if (is_able) {
+		cout << "Yes\n";
+	}
+	else {
+		cout << "No\n";
+	}
+
+	return 0;
+}

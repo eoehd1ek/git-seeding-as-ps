@@ -23,8 +23,8 @@ int main() {
 		if (n == 0 && m == 0) break;
 
 		// 다음 위치 입력
-		int height = log2(m) + 1;
-		vector<vector<int>> next_node(n + 1, vector<int>(height + 1));
+		int height = log2(10e9) + 1;
+		vector<vector<int>> next_node(n + 1, vector<int>(height));
 		for (int i = 1; i <= n; i++) {
 			cin >> next_node[i][0];
 		}
@@ -40,7 +40,6 @@ int main() {
 		cin.ignore();
 		getline(cin, s);
 
-		string result;
 		vector<int>result_node;
 		result_node.push_back(0);
 		for (int i = 1; i <= n; i++) {
@@ -48,18 +47,26 @@ int main() {
 		}
 
 		for (int i = height - 1; i >= 0; i--) {
-			if (m & (i << i)) {
+			if (m & (1 << i)) {
 				for (int j = 1; j <= n; j++) {
 					result_node[j] = next_node[j][i];
 				}
 			}
 		}
-		
+
+		string result;
 		for (int i = 1; i <= n; i++) {
-			result.push_back(s[next_node[i][m] - 1]);
+			result.push_back(s[result_node[i] - 1]);
 		}
 
 		cout << result << "\n";
+
+		for (int j = 0; j < height; j++) {
+			for (int i = 1; i <= n; i++) {
+				cout << next_node[i][j] << " ";
+			}
+			cout << "\n";
+		}
 	}
 
 	return 0;

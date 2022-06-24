@@ -7,10 +7,6 @@ using namespace std;
 const ll INF = 987'654'321;
 
 
-int encode(int n) {
-	return n + 100;
-}
-
 int main() {
 #ifndef ONLINE_JUDGE
 	freopen("input.txt", "r", stdin);
@@ -19,6 +15,7 @@ int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(0);
 	cout.tie(0);
+
 
 	int n;
 	cin >> n;

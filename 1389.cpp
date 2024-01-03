@@ -1,67 +1,53 @@
-#define	_CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
+#define _USE_MATH_DEFINES
 #include <bits/stdc++.h>
-#include <unordered_map>
+typedef long long ll;
+typedef unsigned long long ull;
 using namespace std;
+const ll INF = 987'654'321;
 
+vector<vector<int>> adj(101);
+vector<vector<int>> visited(101, vector<int>(101, 200));
 
-vector<vector<int>> v(101);
-vector<int> ans(101);
-
-void bfs(int n) {
-	queue<pair<int, int>> q;
-	vector<bool>visited(101, false);
-	q.push({ n, 0 });
-	visited[n] = true;
-
-	while (!q.empty()) {
-		int index = q.front().first; 
-		int time = q.front().second;
-		q.pop();
-
-		for (int loop : v[index]) {
-			if (!visited[loop]) {
-				q.push({ loop, time + 1 });
-				visited[loop] = true;
-				ans[n] += time + 1;
-			}
-		}
-	}
+void dfs(int start, int current, int depth) {
+    visited[start][current] = depth;
+    for (int next : adj[current]) {
+        if (visited[start][next] <= depth + 1) continue;
+        dfs(start, next, depth + 1);
+    }
 }
 
 int main() {
 #ifndef ONLINE_JUDGE
-	freopen("input.txt", "r", stdin);
-	freopen("output.txt", "w", stdout);
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
 #endif
-	ios::sync_with_stdio(false);
-	cin.tie(0);
-	cout.tie(0);
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
 
+    int n, m;
+    cin >> n >> m;
+    for (int i = 0; i < m; ++i) {
+        int a, b;
+        cin >> a >> b;
+        adj[a].push_back(b);
+        adj[b].push_back(a);
+    }
 
-	int n, m;
-	cin >> n >> m;
+    for (int i = 1; i <= n; ++i) {
+        dfs(i, i, 0);
+    }
 
-	int a, b;
-	for (int i = 0; i < m; i++) {
-		cin >> a >> b;
-		v[a].push_back(b);
-		v[b].push_back(a);
-	}
-	
-	for (int i = 1; i <= n; i++) {
-		bfs(i);
-	}
+    int result = 0;
+    int result_sum = INF;
+    for (int i = 1; i <= n; ++i) {
+        int sum = accumulate(visited[i].begin(), visited[i].end(), 0);
+        if (sum >= result_sum) continue;
+        result = i;
+        result_sum = sum;
+    }
+    cout << result << "\n";
 
-	int answer = 101;
-	int index = 0;
-	for (int i = 1; i <= n; i++) {
-		if (answer > ans[i]) {
-			answer = ans[i];
-			index = i;
-		}
-	}
-
-	cout << index;
-
-	return 0;
+    return 0;
 }

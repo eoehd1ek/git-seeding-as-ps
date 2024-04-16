@@ -15,27 +15,20 @@ int main() {
     cin.tie(0);
     cout.tie(0);
 
-    int tc;
-    cin >> tc;
-    while (tc-- > 0) {
-        vector<string> arr(3);
-        for (int i = 0; i < 3; ++i) {
-            cin >> arr[i];
-        }
-
-        string result = "Yes";
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 3; ++j) {
-                if (i == j || arr[i].size() < arr[j].size()) continue;
-
-                if (arr[i].substr(0, arr[j].size()) == arr[j] || arr[i].substr(arr[i].size() - arr[j].size()) == arr[j]) {
-                    result = "No";
-                    break;
-                }
-            }
-        }
-        cout << result << "\n";
+    ll n;
+    cin >> n;
+    vector<ll> arr;
+    while (n > 0) {
+        arr.push_back(n % 256);
+        n /= 256;
     }
+
+    reverse(arr.begin(), arr.end());
+    ll result = 0;
+    for (ll i = 0; i < (ll)arr.size(); ++i) {
+        result += arr[i] * pow(256, i);
+    }
+    cout << result << "\n";
 
     return 0;
 }

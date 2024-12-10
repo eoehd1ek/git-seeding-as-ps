@@ -19,7 +19,6 @@ int main() {
 
 	int n, m;
 	cin >> n >> m;
-
 	m -= 1;
 	string result;
 	if (m < 26) {
@@ -28,7 +27,7 @@ int main() {
 	else {
 		int first = m / 26;
 		int second = m % 26;
-		result += 'a' + first + 1;
+		result += 'a' + first - 1;
 		result += 'a' + second;
 	}
 	cout << "SN " << n << result << "\n";

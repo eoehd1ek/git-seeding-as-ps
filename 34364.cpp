@@ -20,10 +20,11 @@ int main() {
     string s;
     cin >> s;
     string result;
+    ll add = 1;
     for (int i = 0; i < n; ++i) {
-        int add = pow(2, i);
-        char next = ((s[i] - 'A') + add) % 26 + 'A';
+        char next = ((ll)(s[i] - 'A') + add) % 26 + 'A';
         result += next;
+        add *= 2;
     }
     cout << result << "\n";
 

@@ -17,6 +17,9 @@ constexpr int SZ = 1 << 20;
 
 struct Node {
     ll last_time, counter_id, uid;
+
+    Node() : last_time(0), counter_id(0), uid(0) {}
+    Node(ll t, ll c, ll u) : last_time(t), counter_id(c), uid(u) {}
 };
 
 struct compare {
@@ -130,17 +133,17 @@ int main() {
     }
 
     vector<Node> out_info;
+    out_info.reserve(n);
     for (int i = 0; i < n; ++i) {
         ll uid = readLL();
         ll items = readLL();
 
-        ll top = pq.top().last_time;
-        ll counter_id = pq.top().counter_id;
+        const Node node = pq.top();
+        ll out_time = node.last_time + items;
         pq.pop();
 
-        ll out_time = top + items;
-        out_info.push_back({out_time, counter_id, uid});
-        pq.push({out_time, counter_id, uid});
+        out_info.emplace_back(out_time, node.counter_id, uid);
+        pq.emplace(out_time, node.counter_id, uid);
     }
 
     sort(out_info.begin(), out_info.end(), out_compare);

@@ -28,9 +28,9 @@ void dfs(int current, int depth) {
         return;
     }
 
-    for (int current = 0; current < n; ++current) {
-        pick[depth] = current;
-        dfs(current + 1, depth + 1);
+    for (int i = current; i < n; ++i) {
+        pick[depth] = i;
+        dfs(i + 1, depth + 1);
     }
 }
 

@@ -18,28 +18,22 @@ void dfs(ll dist, ll split, ll leaf, ll prev) {
     result = max(result, leaf);
 
     if (prev == 2) {
-        // 2
         ll next_dist = dist + leaf;
         ll next_split = split * 2;
         ll next_leaf = leaf * 2;
         dfs(next_dist, next_split, next_leaf, 2);
 
         ll left_dist = d_limit - dist;
-        ll loop = min(left_dist, leaf);
         if (split * 2 <= s_limit) {
-            for (ll i = loop; i > 0; --i) {
-                ll candidate_leaf = leaf + i;
-                result = max(result, candidate_leaf);
-                break;
-            }
+            ll addable_leaf = min(left_dist, leaf);
+            ll candidate_leaf = leaf + addable_leaf;
+            result = max(result, candidate_leaf);
         }
 
         if (split * 3 <= s_limit) {
-            for (ll i = loop; i > 0; --i) {
-                ll candidate_leaf = leaf + i + i;
-                result = max(result, candidate_leaf);
-                break;
-            }
+            ll addable_leaf = min(left_dist, leaf);
+            ll candidate_leaf = leaf + addable_leaf + addable_leaf;
+            result = max(result, candidate_leaf);
         }
     }
 
@@ -50,21 +44,16 @@ void dfs(ll dist, ll split, ll leaf, ll prev) {
     dfs(next_dist, next_split, next_leaf, 3);
 
     ll left_dist = d_limit - dist;
-    ll loop = min(left_dist, leaf);
     if (split * 2 <= s_limit) {
-        for (ll i = loop; i > 0; --i) {
-            ll candidate_leaf = leaf + i;
-            result = max(result, candidate_leaf);
-            break;
-        }
+        ll addable_leaf = min(left_dist, leaf);
+        ll candidate_leaf = leaf + addable_leaf;
+        result = max(result, candidate_leaf);
     }
 
     if (split * 3 <= s_limit) {
-        for (ll i = loop; i > 0; --i) {
-            ll candidate_leaf = leaf + i + i;
-            result = max(result, candidate_leaf);
-            break;
-        }
+        ll addable_leaf = min(left_dist, leaf);
+        ll candidate_leaf = leaf + addable_leaf + addable_leaf;
+        result = max(result, candidate_leaf);
     }
 }
 
